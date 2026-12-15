@@ -1735,6 +1735,31 @@
 </head>
 <body>
 
+    <!-- Modal Detail Pengurus BPH -->
+<div id="bphModal" class="modal-overlay" onclick="closeBphModalOutside(event)">
+    <div class="modal-box">
+        <button type="button" class="modal-close" onclick="closeBphModal()" aria-label="Tutup modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="structure-card-header" style="margin-bottom: 14px;">
+            <div class="structure-icon"><i class="fa-solid fa-users"></i></div>
+            <h3>Detail Pengurus BPH</h3>
+        </div>
+
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">
+            Susunan Badan Pengurus Harian RENA HKBP Jetun Kabil:
+        </p>
+
+        <div class="member-list">
+            <div class="member-item"><span>Ketua:</span> -</div>
+            <div class="member-item"><span>Wakil Ketua:</span> -</div>
+            <div class="member-item"><span>Sekretaris:</span> -</div>
+            <div class="member-item"><span>Bendahara:</span> -</div>
+        </div>
+    </div>
+</div>
+
 <div id="welcome-overlay" class="active">
     <div class="welcome-fullscreen-content">
         <p class="welcome-sub-top">Selamat datang di</p>
@@ -1846,86 +1871,26 @@
     </section>
 
     <!-- Section Struktur Kami -->
-    <section class="section-padding" id="strukturKami">
-        <div class="section-header reveal-top">
-       <h2 style="font-family: 'Segoe Script', cursive, sans-serif;">Struktur Kami</h2>
+ <section class="section-padding" id="strukturKami">
+    <div class="section-header reveal-top">
+        <h2 style="font-family: 'Segoe Script', cursive, sans-serif;">Struktur Kami</h2>
         <p style="font-family: 'Lucida Calligraphy', cursive, sans-serif;">Mengenal tim pengurus yang melayani persekutuan kami.</p>
     </div>
 
-        <div class="structure-grid">
-            <!-- BPH -->
-            <div class="structure-card reveal-left">
-                <div class="structure-card-header">
-                    <div class="structure-icon"><i class="fa-solid fa-users"></i></div>
-                    <h3>BPH</h3>
-                </div>
-                <p>Badan Pengurus Harian yang mengoordinasikan serta mengarahkan seluruh kegiatan RENA.</p>
-                <div class="member-list">
-                    <div class="member-item"><span>Ketua:</span> -</div>
-                    <div class="member-item"><span>Wakil Ketua:</span> -</div>
-                    <div class="member-item"><span>Sekretaris:</span> -</div>
-                    <div class="member-item"><span>Bendahara:</span> -</div>
-                </div>
+    <div class="structure-grid">
+        <!-- BPH -->
+        <div class="structure-card reveal-left">
+            <div class="structure-card-header">
+                <div class="structure-icon"><i class="fa-solid fa-users"></i></div>
+                <h3>BPH</h3>
             </div>
-
-            <!-- Divisi Rohani -->
-            <div class="structure-card reveal-left">
-                <div class="structure-card-header">
-                    <div class="structure-icon"><i class="fa-solid fa-book-bible"></i></div>
-                    <h3>Divisi Rohani</h3>
-                </div>
-                <p>Menjaga kehidupan spiritualitas naposo melalui pendalaman Alkitab, persekutuan doa, dan persiapan ibadah.</p>
-                <div class="member-list">
-                    <div class="member-item"><span>Koordinator:</span> -</div>
-                    <div class="member-item"><span>Anggota:</span> -</div>
-                    <div class="member-item"><span>Anggota:</span> -</div>
-                </div>
-            </div>
-
-            <!-- Divisi Pubdok -->
-            <div class="structure-card reveal-right">
-                <div class="structure-card-header">
-                    <div class="structure-icon"><i class="fa-solid fa-camera"></i></div>
-                    <h3>Divisi</h3>
-                </div>
-                <p>Mengabadikan setiap momen kebersamaan dan mengelola media informasi digital RENA.</p>
-                <div class="member-list">
-                    <div class="member-item"><span>Koordinator:</span> -</div>
-                    <div class="member-item"><span>Anggota:</span> -</div>
-                    <div class="member-item"><span>Anggota:</span> -</div>
-                    <div class="member-item"><span>Anggota:</span> -</div>
-                </div>
-            </div>
-
-            <!-- Divisi Humas -->
-            <div class="structure-card reveal-right">
-                <div class="structure-card-header">
-                    <div class="structure-icon"><i class="fa-solid fa-bullhorn"></i></div>
-                    <h3>Divisi Humas</h3>
-                </div>
-                <p>Membangun relasi antar-anggota, menjalin silaturahmi dengan gereja lain, serta mengomunikasikan warta pelayanan.</p>
-                <div class="member-list">
-                    <div class="member-item"><span>Koordinator:</span> -</div>
-                    <div class="member-item"><span>Anggota:</span> -</div>
-                </div>
-            </div>
-
-            <!-- Divisi Jasmani -->
-            <div class="structure-card reveal-top">
-                <div class="structure-card-header">
-                    <div class="structure-icon"><i class="fa-solid fa-futbol"></i></div>
-                    <h3>Divisi Jasmani</h3>
-                </div>
-                <p>Mengembangkan kebersamaan dan kesehatan fisik remaja naposo melalui kegiatan olahraga dan aktivitas rekreasi.</p>
-                <div class="member-list">
-                    <div class="member-item"><span>Koordinator:</span> -</div>
-                    <div class="member-item"><span>Anggota:</span> -</div>
-                    <div class="member-item"><span>Anggota:</span> -</div>
-                    <div class="member-item"><span>Anggota:</span> -</div>
-                </div>
-            </div>
+            <p>Badan Pengurus Harian yang mengoordinasikan serta mengarahkan seluruh kegiatan RENA.</p>
+            <button type="button" class="activity-btn" onclick="openBphModal()">
+                <i class="fa-solid fa-eye"></i> Lihat Detail
+            </button>
         </div>
-    </section>
+    </div>
+</section>
 
     <!-- Section Kegiatan Kami -->
     <section class="section-padding" id="kegiatanKami">
@@ -2462,6 +2427,20 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 });
+
+function openBphModal() {
+    document.getElementById('bphModal').classList.add('active');
+}
+
+function closeBphModal() {
+    document.getElementById('bphModal').classList.remove('active');
+}
+
+function closeBphModalOutside(event) {
+    if (event.target.id === 'bphModal') {
+        closeBphModal();
+    }
+}
 
 // Fungsi untuk membuka/menutup menu pop-up reaksi
 function toggleReactionMenu(event) {
