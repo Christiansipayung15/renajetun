@@ -194,7 +194,10 @@
     border-bottom-width: 58px;
     border-bottom-color: #22c55e;
 }
-
+.structure-grid:has(.structure-card:only-child) {
+    grid-template-columns: minmax(800px, 700px);
+    justify-content: left;
+}
 .big-tier.t2 {
     border-left-width: 62px;
     border-right-width: 62px;
