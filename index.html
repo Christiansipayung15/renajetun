@@ -129,6 +129,157 @@
 
 
 
+.warta-inner-columns {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.warta-text-col {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Area Pohon Natal Besar di Kanan (di dalam kotak kedua) */
+.warta-tree-col {
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 12px;
+    border-radius: 20px;
+    background: radial-gradient(circle at top, rgba(250, 204, 21, 0.14), rgba(22, 101, 52, 0.08) 65%, transparent 100%);
+    user-select: none;
+}
+
+/* Bintang besar di puncak pohon */
+.xmas-big-star {
+    font-size: 38px;
+    color: #facc15;
+    text-shadow: 0 0 18px rgba(250, 204, 21, 0.95), 0 0 30px rgba(245, 158, 11, 0.7);
+    margin-bottom: -6px;
+    z-index: 4;
+    animation: bigStarGlow 1.8s infinite alternate ease-in-out;
+}
+
+@keyframes bigStarGlow {
+    from { transform: scale(0.95) rotate(-6deg); }
+    to { transform: scale(1.12) rotate(6deg); }
+}
+
+/* Susunan 4 tingkat daun pohon Natal besar */
+.xmas-big-canopy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+}
+
+.big-tier {
+    position: relative;
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #15803d;
+    filter: drop-shadow(0 6px 10px rgba(20, 83, 45, 0.25));
+}
+
+.big-tier.t1 {
+    border-left-width: 42px;
+    border-right-width: 42px;
+    border-bottom-width: 58px;
+    border-bottom-color: #22c55e;
+}
+
+.big-tier.t2 {
+    border-left-width: 62px;
+    border-right-width: 62px;
+    border-bottom-width: 72px;
+    border-bottom-color: #16a34a;
+    margin-top: -24px;
+}
+
+.big-tier.t3 {
+    border-left-width: 82px;
+    border-right-width: 82px;
+    border-bottom-width: 86px;
+    border-bottom-color: #15803d;
+    margin-top: -30px;
+}
+
+.big-tier.t4 {
+    border-left-width: 102px;
+    border-right-width: 102px;
+    border-bottom-width: 98px;
+    border-bottom-color: #166534;
+    margin-top: -34px;
+}
+
+/* Bola-bola lampu kelap-kelip di pohon */
+.big-ornament {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: bigOrnamentBlink 1.5s infinite alternate ease-in-out;
+}
+
+.big-ornament.red { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+.big-ornament.gold { background: #fde047; box-shadow: 0 0 10px #fde047; animation-delay: 0.35s; }
+.big-ornament.blue { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 0.7s; }
+.big-ornament.pink { background: #f472b6; box-shadow: 0 0 10px #f472b6; animation-delay: 1.05s; }
+
+.big-ornament.b1 { top: 30px; left: -14px; }
+.big-ornament.b2 { top: 40px; left: 10px; }
+.big-ornament.b3 { top: 38px; left: -28px; }
+.big-ornament.b4 { top: 50px; left: 16px; }
+.big-ornament.b5 { top: 46px; left: -40px; }
+.big-ornament.b6 { top: 60px; left: -4px; }
+.big-ornament.b7 { top: 52px; left: 28px; }
+.big-ornament.b8 { top: 56px; left: -54px; }
+.big-ornament.b9 { top: 72px; left: -16px; }
+.big-ornament.b10 { top: 68px; left: 20px; }
+.big-ornament.b11 { top: 58px; left: 46px; }
+
+@keyframes bigOrnamentBlink {
+    0% { opacity: 0.55; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Batang & pot pohon besar */
+.xmas-big-trunk {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(90deg, #5c3a21, #854d27, #5c3a21);
+    border-radius: 0 0 6px 6px;
+    z-index: 1;
+}
+
+.xmas-big-pot {
+    width: 82px;
+    height: 16px;
+    background: linear-gradient(90deg, #991b1b, #dc2626, #991b1b);
+    border-radius: 8px;
+    margin-top: -2px;
+    box-shadow: 0 4px 10px rgba(153, 27, 27, 0.3);
+}
+
+/* Responsif di layar HP: pohon turun rapi ke bawah teks */
+@media (max-width: 768px) {
+    .warta-inner-columns {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .warta-tree-col {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
 
 
 
@@ -2076,46 +2227,76 @@
 
    <!-- Bagian Warta & Pengumuman di index.html -->
 <div class="warta-main-container reveal" id="announcementContainer">
-    <!-- Warta Item 1 (Default / Awal) -->
- <div class="warta-item">
+    <!-- Kotak Kedua (.warta-item) -->
+    <div class="warta-item">
 
-   <div class="warta-header-box">
-    <div class="warta-tag-date">
-        <span class="warta-badge">Minggu Ini</span>
+        <div class="warta-header-box">
+            <div class="warta-tag-date">
+                <span class="warta-badge">Minggu Ini</span>
 
-        <div class="warta-date">
-            <i class="fa-regular fa-calendar"></i>
-            <!-- Tambahkan tag <br> di sini agar 'NEW' turun ke bawah -->
-            <span>
-                29 Agustus 2026 <br>
-                <span class="new-badge">NEW</span>
-            </span>
+                <div class="warta-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span>
+                        15 & 18 Desember 2026 <br>
+                        <span class="new-badge">NEW</span>
+                    </span>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
 
-        <h3><u>Jadwal Ibadah & Latihan Koor</u></h3>
-      <p>
-            📢 &nbsp; Syalom Amang, Inang, Abang, Kakak, dan Adik-adik 😁 ... kita akan melaksanakan
-            IBADAH RENA pada:
-        </p>
+        <!-- Isi Kotak Kedua dibagi 2: Teks di Kiri, Pohon Natal Besar di Kanan -->
+        <div class="warta-inner-columns">
+            <div class="warta-text-col">
+                <h3><u>Pemberitahuan Anggota RENA</u></h3>
+                <p style="white-space: pre-line;">Dihimbau kepada seluruh anggota RENA, WAJIB HADIR bagi seluruh anggota, terutama yang mengisi bagian kegiatan.
 
-        <p>🗓️: Sabtu, 29 Agustus 2026 <br>
-        ⏰: 19.30 WIB<br>
-        🗣️: Pdt E.manalu <br>
-        Wl: Angel Simbolon <br>
-        Doa Syafaat: Ester Simamora  <br>
-        Persembahan:                   
-        <br> -stevani <br> 
-            -nicole
+📅 Hari/Tanggal : Selasa, 15 Desember 2026
+⏰ Waktu : 18.30 WIB
+📍 Tempat : Gereja
 
-      <h4><b>Latihan Koor:</b></h4>
+Dimohon seluruh anggota datang tepat waktu dan tidak terlambat.
 
-        🗓️: Sabtu, 29 Agustus <br>
-        ⏰: Setelah Ibadah <br>
-        🎵: Dengan Sayapmu</p>
+━━━━━━━━━━━━━━
 
-        <!-- Bagian Menu Reaksi Pop-up (Sekarang sudah di dalam kotak) -->
+📝 CATATAN PENTING 
+
+🎄 GR Natal RENA ✨
+
+- 📅 Jumat, 18 Desember 2026
+- ⏰ 18.30 WIB
+- 📍 Berkumpul di gereja</p>
+            </div>
+
+            <!-- Pohon Natal Besar di Samping Kanan Tulisan (Di dalam Kotak Kedua) -->
+            <div class="warta-tree-col" aria-hidden="true">
+                <div class="xmas-big-star"><i class="fa-solid fa-star"></i></div>
+                <div class="xmas-big-canopy">
+                    <div class="big-tier t1">
+                        <span class="big-ornament gold b1"></span>
+                        <span class="big-ornament red b2"></span>
+                    </div>
+                    <div class="big-tier t2">
+                        <span class="big-ornament blue b3"></span>
+                        <span class="big-ornament gold b4"></span>
+                    </div>
+                    <div class="big-tier t3">
+                        <span class="big-ornament red b5"></span>
+                        <span class="big-ornament pink b6"></span>
+                        <span class="big-ornament gold b7"></span>
+                    </div>
+                    <div class="big-tier t4">
+                        <span class="big-ornament blue b8"></span>
+                        <span class="big-ornament gold b9"></span>
+                        <span class="big-ornament red b10"></span>
+                        <span class="big-ornament pink b11"></span>
+                    </div>
+                </div>
+                <div class="xmas-big-trunk"></div>
+                <div class="xmas-big-pot"></div>
+            </div>
+        </div>
+
+        <!-- Bagian Menu Reaksi Pop-up -->
         <div class="reaction-wrapper">
             <button class="reaction-toggle-btn" onclick="toggleReactionMenu(event)">
                 <i class="fa-regular fa-face-smile"></i> Klik Untuk Berikan Reaksi <span id="selectedEmojiDisplay"></span>
@@ -2134,9 +2315,9 @@
             </div>
         </div>
 
-    </div> <!-- Penutup kotak kartu warta (.warta-item) -->
-
-</section> <!-- Penutup section utama -->
+    </div> <!-- Penutup kotak kedua (.warta-item) -->
+</div> <!-- Penutup kotak luar (#announcementContainer) -->
+</section>
 
 
 
